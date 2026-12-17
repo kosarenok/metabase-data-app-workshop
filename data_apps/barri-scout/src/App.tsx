@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { BARRI_SHAPES, MAP_HEIGHT, MAP_WIDTH, TILE_ZOOM, TILES } from "./barriShapes";
 import { type Barri, explain, flatsRate, toBarri, totals } from "./explain";
 import { castVote } from "./metabase.actions";
+import { useTiles } from "./useTiles";
 import { barriStats, districtList, votesByBarri } from "./metabase.queries";
 
 // Sequential blues for tourist flats per 1,000 residents (one hue, light → dark).
@@ -40,6 +41,10 @@ export default function App() {
   const [pinned, setPinned] = useState<number | null>(null);
   const [voted, setVoted] = useState<string | null>(null);
   const [layer, setLayer] = useState<"satellite" | "colour">("satellite");
+  const tileImages = useTiles(
+    TILES.map((t) => tileUrl(t.x, t.y)),
+    layer === "satellite",
+  );
   const [cursor, setCursor] = useState<{ x: number; y: number; w: number } | null>(null);
 
   const barris: Barri[] = useMemo(
@@ -153,9 +158,12 @@ export default function App() {
             }}
           >
             {layer === "satellite"
-              ? TILES.map((t) => (
-                  <image key={`${t.x}-${t.y}`} href={tileUrl(t.x, t.y)} x={t.left} y={t.top} width={256} height={256} />
-                ))
+              ? TILES.map((t) => {
+                  const src = tileImages[tileUrl(t.x, t.y)];
+                  return src ? (
+                    <image key={`${t.x}-${t.y}`} href={src} x={t.left} y={t.top} width={256} height={256} />
+                  ) : null;
+                })
               : null}
             {BARRI_SHAPES.map((s) => {
               const b = byId.get(s.id);
