@@ -63,7 +63,9 @@ Six Metabase metrics are in Library → Metrics (ids 136–141), each checked ag
 - Total Airbnb listings
 - Votes
 
-The app does **not** use them yet: its KPIs come from the same formulas computed in `src/explain.ts`.
+The KPI strip reads them directly: the `cityKpis` and `districtKpis` questions aggregate `barris` with metrics 136–138, and the vote counts use the `Votes` metric. So the app and Metabase share one definition.
+- Only "income per person, typical barri" is still computed in the app. It is a median over barris, and the Library has no metric for it.
+- Evals check that the metric results equal independent SQL on the raw tables, for the city and for all 10 districts. They also check that the metrics equal the app's own `totals()`, which the explanations still use.
 
 ## Evals
 `data_apps/barri-scout/src/evals.test.ts` checks the app's numbers and its generated explanations against independent SQL. The SQL computes from the **raw** tables (`tourist_flats`, `airbnb_listings`), not from the summary columns.
@@ -80,7 +82,7 @@ The app does **not** use them yet: its KPIs come from the same formulas computed
 - Map: exactly one shape per barri, and every shape's name matches the database.
 - Photos: every barri has one, none repeats, each has a credit and licence, and each host is in `allowed_hosts`.
 
-24 checks in total, all passing.
+31 checks in total, all passing.
 
 Run:
 ```bash
@@ -94,7 +96,6 @@ The first eval run found a real bug. Ranks were computed on the 1-decimal rate c
 - Data: the workshop's `pack_barris` and `room` schemas.
 
 ## What I'd improve next
-- Read the KPIs from the Library metrics instead of `totals()`, so there is one definition. Add an eval that the metrics still match SQL.
 - Merge the unfinished branches:
   - `barri-trends-page`: a trends page from `barri_years`, with SQL checks and evals;
   - `barri-design`: a visual redesign.

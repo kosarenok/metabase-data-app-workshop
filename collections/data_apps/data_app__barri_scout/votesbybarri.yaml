@@ -9,8 +9,9 @@ dataset_query:
   database: neondb
   stages:
   - aggregation:
-    - - count
-      - name: votes
+    - - metric
+      - effective-type: type/Integer
+      - VEsoytAov8FkMKhIJwWoW
     breakout:
     - - field
       - base-type: type/Integer

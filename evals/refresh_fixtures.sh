@@ -32,4 +32,12 @@ q "select b.id, count(t.id) * 1000.0 / b.population as flats_per_1000,
    from pack_barris.barris b left join pack_barris.tourist_flats t on t.barri_id = b.id
    group by b.id, b.population order by b.id" > fixtures/expected_barris.json
 
+# What the app shows: the Library metrics (136 Residents, 137 Tourist flats per 1,000, 138 Airbnb per 1,000),
+# run as the same MBQL as the cityKpis / districtKpis questions. Evals check them against the SQL above.
+m() { jq -n --argjson b "$1" '{type:"query",database:2,query:{"source-table":224,
+  aggregation:[["metric",136],["metric",137],["metric",138]]}} | if $b then .query.breakout=$b else . end' | mb query --export-format json; }
+m null > fixtures/metric_kpis_city.json
+DISTRICT_FIELD=$(mb table fields 224 --json | jq '(.data // .)[] | select(.name=="district_id") | .id')
+m "[[\"field\",$DISTRICT_FIELD,null]]" > fixtures/metric_kpis_districts.json
+
 echo "fixtures refreshed"

@@ -1,0 +1,31 @@
+name: cityKpis
+entity_id: KJpSOFYKCKpsEiIXshbo2
+creator_id: kosarevg7545@gmail.com
+display: table
+collection_id: MCUaO5_2j-UgyL5meXPLL
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: neondb
+  stages:
+  - aggregation:
+    - - metric
+      - effective-type: type/Number
+      - gHs_Xwx9RS4A0xZWV2HL0
+    - - metric
+      - effective-type: type/Float
+      - -aCkoOK7nXvyMqLLoZaIh
+    - - metric
+      - effective-type: type/Float
+      - bCf73JOlVBavJR8Zu_Nhv
+    source-table:
+    - neondb
+    - pack_barris
+    - barris
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

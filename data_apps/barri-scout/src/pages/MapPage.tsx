@@ -10,7 +10,7 @@ import { VoteRanking } from "../components/VoteRanking";
 import { type Barri, explain, toBarri, totals } from "../explain";
 import { errorMessage, fmt } from "../lib/format";
 import { castVote } from "../metabase.actions";
-import { barriStats, districtList, votesByBarri } from "../metabase.queries";
+import { barriStats, cityKpis, districtKpis, districtList, votesByBarri } from "../metabase.queries";
 import { useTiles } from "../useTiles";
 
 // Page 1: the map of barris, the selected barri's card and the vote.
@@ -18,6 +18,8 @@ export function MapPage() {
   const stats = useMetabaseQuery(barriStats);
   const dists = useMetabaseQuery(districtList);
   const votes = useMetabaseQuery(votesByBarri);
+  const cityKpi = useMetabaseQuery(cityKpis);
+  const districtKpi = useMetabaseQuery(districtKpis);
   const vote = useAction(castVote);
 
   const [district, setDistrict] = useState<number | "all">("all");
@@ -64,7 +66,14 @@ export function MapPage() {
     }
   }
 
-  const error = stats.error ?? dists.error;
+  // KPI numbers from the Library metrics; the typical-barri income is a median over barris, computed here.
+  const kpi =
+    district === "all"
+      ? cityKpi.data?.rows[0]
+      : districtKpi.data?.rows.find((r) => Number(r.district_id) === district);
+  const metricValue = (v: number | null | undefined, digits = 0) => (v == null ? "…" : fmt(Number(v), digits));
+
+  const error = stats.error ?? dists.error ?? cityKpi.error ?? districtKpi.error;
   if (error) return <ErrorScreen message={errorMessage(error)} />;
   if (!stats.data) return <LoadingScreen />;
 
@@ -83,9 +92,9 @@ export function MapPage() {
       <KpiStrip
         scopeName={districtName ?? "all of Barcelona"}
         items={[
-          { label: "Residents (2026)", value: fmt(scope.population) },
-          { label: "Tourist flats per 1,000 residents", value: fmt(scope.touristFlatsPer1000, 1) },
-          { label: "Airbnb listings per 1,000 residents", value: fmt(scope.airbnbPer1000, 1) },
+          { label: "Residents (2026)", value: metricValue(kpi?.residents) },
+          { label: "Tourist flats per 1,000 residents", value: metricValue(kpi?.tourist_flats_per_1000, 1) },
+          { label: "Airbnb listings per 1,000 residents", value: metricValue(kpi?.airbnb_listings_per_1000, 1) },
           { label: "Income per person, typical barri (2023)", value: `€${fmt(scope.medianIncome)}` },
           { label: "Votes cast", value: fmt(totalVotes), accent: true },
         ]}

@@ -46,6 +46,40 @@ describe("metrics match independent SQL", () => {
   });
 });
 
+describe("Library metrics (what the KPI strip shows) match independent SQL", () => {
+  type MetricRow = {
+    "District ID"?: number;
+    Residents: number;
+    "Tourist flats per 1,000 residents": number;
+    "Airbnb listings per 1,000 residents": number;
+  };
+  const [mCity] = fx("metric_kpis_city.json") as MetricRow[];
+  const mDistricts = fx("metric_kpis_districts.json") as MetricRow[];
+
+  it("city: residents, tourist flats and Airbnb per 1,000", () => {
+    expect(mCity.Residents).toBe(city.residents);
+    expect(mCity["Tourist flats per 1,000 residents"]).toBeCloseTo(city.flats_per_1000, 9);
+    expect(mCity["Airbnb listings per 1,000 residents"]).toBeCloseTo(city.airbnb_per_1000, 9);
+  });
+
+  it("every district: residents and tourist flats per 1,000", () => {
+    expect(mDistricts).toHaveLength(districts.length);
+    for (const d of districts) {
+      const m = mDistricts.find((r) => r["District ID"] === d.district_id);
+      expect(m, `district ${d.district_id}`).toBeDefined();
+      expect(m!.Residents).toBe(d.residents);
+      expect(m!["Tourist flats per 1,000 residents"]).toBeCloseTo(d.flats_per_1000, 9);
+    }
+  });
+
+  it("metrics equal the app's own population-weighted totals (no drift between the two definitions)", () => {
+    const t = totals(barris);
+    expect(t.population).toBe(mCity.Residents);
+    expect(t.touristFlatsPer1000).toBeCloseTo(mCity["Tourist flats per 1,000 residents"], 9);
+    expect(t.airbnbPer1000).toBeCloseTo(mCity["Airbnb listings per 1,000 residents"], 9);
+  });
+});
+
 describe("explanations are faithful to the data", () => {
   const cases = barris.map((b) => ({ b, e: explain(b, barris, app) }));
 
