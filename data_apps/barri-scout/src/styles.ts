@@ -84,9 +84,9 @@ export const css = /* css */ `
   background: ${c.surface}; border: 1px solid ${c.rule}; border-radius: 14px; margin: 0 0 24px;
   overflow: hidden;
 }
-.bs-kpi { padding: 16px 20px 18px; border-left: 1px solid ${c.rule}; margin-left: -1px; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
+.bs-kpi { min-width: 0; padding: 16px clamp(10px, 1.6vw, 20px) 18px; border-left: 1px solid ${c.rule}; margin-left: -1px; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
 .bs-kpi dt { font-size: 13px; color: ${c.slate}; line-height: 1.35; }
-.bs-kpi dd { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.bs-kpi dd { margin: 0; font-size: clamp(20px, 2.6vw, 28px); white-space: nowrap; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .bs-kpi-accent dd { color: ${c.sea}; }
 
 /* Map + card */

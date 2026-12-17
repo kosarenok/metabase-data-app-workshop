@@ -104,6 +104,13 @@ describe("photos", () => {
     expect(new Set(photos.map(({ p }) => p.url)).size).toBe(barris.length);
   });
 
+  it("no photo is a map, flag or emblem (bitmap photos only, no locator maps)", () => {
+    for (const { b, p } of photos) {
+      expect(p.url, b.name).toMatch(/\.(jpe?g)$/i);
+      expect(decodeURIComponent(p.url), b.name).not.toMatch(/mapa|map_|locat|escut|bandera|flag|coat_of_arms|plànol/i);
+    }
+  });
+
   it("every photo is credited and licensed", () => {
     for (const { b, p } of photos) {
       expect(p.credit.length, b.name).toBeGreaterThan(3);

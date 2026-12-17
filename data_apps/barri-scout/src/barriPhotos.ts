@@ -53,10 +53,10 @@ export const BARRI_PHOTOS: Record<number, BarriPhoto> = {
   "source": "https://commons.wikimedia.org/wiki/File:Cases_Sayrach.jpg"
  },
  "9": {
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Barcelona_Nova_Esquerra_de_l%27Eixample.png/960px-Barcelona_Nova_Esquerra_de_l%27Eixample.png",
-  "credit": "Jordirooca / Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Barcelona_Nova_Esquerra_de_l%27Eixample.png"
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Carrer_Rossell%C3%B3_-_20200711_145736.jpg/960px-Carrer_Rossell%C3%B3_-_20200711_145736.jpg",
+  "credit": "pere prlpz / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carrer_Rossell%C3%B3_-_20200711_145736.jpg"
  },
  "10": {
   "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Avinguda_Mistral.jpg",
