@@ -1,4 +1,4 @@
-description: Median nightly price, €, of ENTIRE-HOME Airbnb listings only (private and shared rooms excluded), Inside Airbnb scrape of 17 Sep 2026. Null for 8 barris with no entire-home listings.
+description: Median nightly price, €, of ENTIRE-HOME Airbnb listings only (private, shared and hotel rooms excluded), Inside Airbnb scrape of 17 Sep 2026. Null for 8 barris that have no priced entire-home listing.
 description_set: true
 field_id:
 - neondb
