@@ -1,7 +1,7 @@
 import { useAction, useMetabaseQuery } from "@metabase/embedding-sdk-react/data-app";
 import { useMemo, useState } from "react";
 
-import { BARRI_SHAPES, MAP_HEIGHT, MAP_WIDTH } from "./barriShapes";
+import { BARRI_SHAPES, MAP_HEIGHT, MAP_WIDTH, TILE_ZOOM, TILES } from "./barriShapes";
 import { type Barri, explain, flatsRate, toBarri, totals } from "./explain";
 import { castVote } from "./metabase.actions";
 import { barriStats, districtList, votesByBarri } from "./metabase.queries";
@@ -10,6 +10,11 @@ import { barriStats, districtList, votesByBarri } from "./metabase.queries";
 const BINS = [0.5, 2, 5, 10, 25];
 const COLORS = ["#EAF2FF", "#C3D9FF", "#8DB7FF", "#4D96FF", "#1F6FE0", "#0B3F8C"];
 const colorFor = (v: number) => COLORS[BINS.filter((b) => v >= b).length];
+
+// Orthophoto tiles from the Institut Cartogràfic i Geològic de Catalunya (ICGC), CC BY 4.0.
+// The host is listed in data_app.yaml's allowed_hosts.
+const tileUrl = (x: number, y: number) =>
+  `https://geoserveis.icgc.cat/icc_mapesmultibase/noutm/wmts/orto/GRID3857/${TILE_ZOOM}/${x}/${y}.jpeg`;
 
 export function errorMessage(error: unknown): string {
   if (typeof error === "object" && error !== null && "data" in error) {
@@ -34,6 +39,7 @@ export default function App() {
   const [hovered, setHovered] = useState<number | null>(null);
   const [pinned, setPinned] = useState<number | null>(null);
   const [voted, setVoted] = useState<string | null>(null);
+  const [layer, setLayer] = useState<"satellite" | "colour">("satellite");
   const [cursor, setCursor] = useState<{ x: number; y: number; w: number } | null>(null);
 
   const barris: Barri[] = useMemo(
@@ -112,11 +118,31 @@ export default function App() {
 
       <div style={{ display: "flex", gap: 20, alignItems: "flex-start", flexWrap: "wrap" }}>
         <div style={{ flex: "1 1 360px", minWidth: 0, maxWidth: 680, position: "relative" }}>
+          <div role="group" aria-label="Map layer" style={{ display: "flex", gap: 6, marginBottom: 8 }}>
+            {(["satellite", "colour"] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={layer === l}
+                onClick={() => setLayer(l)}
+                style={{
+                  padding: "4px 12px",
+                  borderRadius: 999,
+                  border: "1px solid #cbd5e1",
+                  background: layer === l ? "#1f2937" : "white",
+                  color: layer === l ? "white" : "#1f2937",
+                  cursor: "pointer",
+                }}
+              >
+                {l === "satellite" ? "Satellite" : "Colour only"}
+              </button>
+            ))}
+          </div>
           <svg
             viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
             role="img"
             aria-label="Map of Barcelona's barris coloured by tourist flats per 1,000 residents"
-            style={{ width: "100%", height: "auto", display: "block" }}
+            style={{ width: "100%", height: "auto", display: "block", borderRadius: 12, background: layer === "satellite" ? "#1f2937" : "transparent" }}
             onMouseLeave={() => {
               setHovered(null);
               setCursor(null);
@@ -126,6 +152,11 @@ export default function App() {
               setCursor({ x: e.clientX - box.left, y: e.clientY - box.top, w: box.width });
             }}
           >
+            {layer === "satellite"
+              ? TILES.map((t) => (
+                  <image key={`${t.x}-${t.y}`} href={tileUrl(t.x, t.y)} x={t.left} y={t.top} width={256} height={256} />
+                ))
+              : null}
             {BARRI_SHAPES.map((s) => {
               const b = byId.get(s.id);
               const dim = district !== "all" && s.district !== district;
@@ -135,9 +166,12 @@ export default function App() {
                   key={s.id}
                   d={s.d}
                   fill={b ? colorFor(b.touristFlatsPer1000) : "#eee"}
-                  fillOpacity={dim ? 0.25 : 1}
-                  stroke={isActive ? "#111827" : "white"}
-                  strokeWidth={isActive ? 3 : 1}
+                  fillOpacity={
+                    layer === "satellite" ? (isActive ? 0.05 : dim ? 0 : 0.4) : dim ? 0.25 : 1
+                  }
+                  stroke={isActive ? (layer === "satellite" ? "#FACC15" : "#111827") : "white"}
+                  strokeOpacity={layer === "satellite" && !isActive ? 0.8 : 1}
+                  strokeWidth={isActive ? 3.5 : 1.2}
                   style={{ cursor: "pointer" }}
                   onMouseEnter={() => setHovered(s.id)}
                   onClick={() => setPinned(s.id)}
@@ -158,7 +192,7 @@ export default function App() {
           ) : null}
           <Legend />
           <p style={{ fontSize: 12, color: "#6b7280" }}>
-            Boundaries: Open Data BCN (CC BY 4.0). Tourist flats: city register (HUT). Airbnb: Inside Airbnb, 17 Sep 2026.
+            Imagery: ICGC orthophoto (CC BY 4.0). Boundaries: Open Data BCN (CC BY 4.0). Tourist flats: city register (HUT). Airbnb: Inside Airbnb, 17 Sep 2026.
           </p>
         </div>
 
