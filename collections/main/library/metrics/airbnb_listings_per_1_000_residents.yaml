@@ -42,4 +42,537 @@ visualization_settings: {}
 card_schema: 24
 serdes/meta:
 - model: Card
+dimension_mappings:
+- dimension-id: a4f9ce78-3992-3a16-a796-478af03bbc33
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - neondb
+    - pack_barris
+    - barris
+    - id
+  type: table
+- dimension-id: 885e82ac-e35b-3151-9f22-6aceab38972b
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+  - - neondb
+    - pack_barris
+    - barris
+    - name
+  type: table
+- dimension-id: 88adc8a3-a616-382f-878e-1f2f21d28f5e
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - neondb
+    - pack_barris
+    - barris
+    - district_id
+  type: table
+- dimension-id: fa45c618-13f2-3366-8706-3fdc4d9e3b4c
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Decimal
+    effective-type: type/Decimal
+  - - neondb
+    - pack_barris
+    - barris
+    - latitude
+  type: table
+- dimension-id: e14a2668-cbea-366a-b3e5-ce9e0847cb16
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Decimal
+    effective-type: type/Decimal
+  - - neondb
+    - pack_barris
+    - barris
+    - longitude
+  type: table
+- dimension-id: 450bde46-7cd2-301a-a12f-13cd9b3a85db
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Decimal
+    effective-type: type/Decimal
+  - - neondb
+    - pack_barris
+    - barris
+    - area_km2
+  type: table
+- dimension-id: f30038a6-81a1-37d4-a94d-43fad7cf2853
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - neondb
+    - pack_barris
+    - barris
+    - population
+  type: table
+- dimension-id: f2f758ca-035a-3a3b-9004-90cb5fb186bb
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - neondb
+    - pack_barris
+    - barris
+    - people_per_km2
+  type: table
+- dimension-id: a206c428-e534-3efa-8185-8f6fc73115ff
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - neondb
+    - pack_barris
+    - barris
+    - income_per_person_eur
+  type: table
+- dimension-id: 4beef3a1-60b7-39d8-b27d-a31796c03674
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - neondb
+    - pack_barris
+    - barris
+    - cadastral_value_eur_m2
+  type: table
+- dimension-id: 6ce562db-7d31-3311-97a5-3f462e05febd
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Decimal
+    effective-type: type/Decimal
+  - - neondb
+    - pack_barris
+    - barris
+    - avg_home_size_m2
+  type: table
+- dimension-id: 1492993f-30b2-3ccb-8059-e62b6d262b1b
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - neondb
+    - pack_barris
+    - barris
+    - tourist_flats
+  type: table
+- dimension-id: d88110d3-ce53-39d6-89fa-06ab79d2cc96
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Decimal
+    effective-type: type/Decimal
+  - - neondb
+    - pack_barris
+    - barris
+    - tourist_flats_per_1000
+  type: table
+- dimension-id: 8a3de7bc-3e8f-325d-be12-c03a3c1172b0
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - neondb
+    - pack_barris
+    - barris
+    - airbnb_listings
+  type: table
+- dimension-id: 9ae74673-861a-3d29-ace6-8612e5d6703e
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Decimal
+    effective-type: type/Decimal
+  - - neondb
+    - pack_barris
+    - barris
+    - airbnb_listings_per_1000
+  type: table
+- dimension-id: 8e50e259-2db8-3cf8-8411-aaa046cb267b
+  table-id:
+  - neondb
+  - pack_barris
+  - barris
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - neondb
+    - pack_barris
+    - barris
+    - airbnb_median_price_eur
+  type: table
+dimensions:
+- display-name: ID
+  effective-type: type/Integer
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: list
+  id: a4f9ce78-3992-3a16-a796-478af03bbc33
+  name: id
+  semantic-type: type/PK
+  sources:
+  - field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - id
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Name
+  effective-type: type/Text
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: list
+  id: 885e82ac-e35b-3151-9f22-6aceab38972b
+  name: name
+  semantic-type: type/Name
+  sources:
+  - field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - name
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: District ID
+  effective-type: type/Integer
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: none
+  id: 88adc8a3-a616-382f-878e-1f2f21d28f5e
+  name: district_id
+  semantic-type: type/FK
+  sources:
+  - field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - district_id
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Latitude
+  effective-type: type/Decimal
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: none
+  id: fa45c618-13f2-3366-8706-3fdc4d9e3b4c
+  name: latitude
+  semantic-type: type/Latitude
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - latitude
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Longitude
+  effective-type: type/Decimal
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: none
+  id: e14a2668-cbea-366a-b3e5-ce9e0847cb16
+  name: longitude
+  semantic-type: type/Longitude
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - longitude
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Area Km2
+  effective-type: type/Decimal
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: none
+  id: 450bde46-7cd2-301a-a12f-13cd9b3a85db
+  name: area_km2
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - area_km2
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Population
+  effective-type: type/Integer
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: list
+  id: f30038a6-81a1-37d4-a94d-43fad7cf2853
+  name: population
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - population
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: People Per Km2
+  effective-type: type/Integer
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: list
+  id: f2f758ca-035a-3a3b-9004-90cb5fb186bb
+  name: people_per_km2
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - people_per_km2
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Income Per Person Eur
+  effective-type: type/Integer
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: list
+  id: a206c428-e534-3efa-8185-8f6fc73115ff
+  name: income_per_person_eur
+  semantic-type: type/Income
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - income_per_person_eur
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Cadastral Value Eur M2
+  effective-type: type/Integer
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: list
+  id: 4beef3a1-60b7-39d8-b27d-a31796c03674
+  name: cadastral_value_eur_m2
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - cadastral_value_eur_m2
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Avg Home Size M2
+  effective-type: type/Decimal
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: none
+  id: 6ce562db-7d31-3311-97a5-3f462e05febd
+  name: avg_home_size_m2
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - avg_home_size_m2
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Tourist Flats
+  effective-type: type/Integer
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: list
+  id: 1492993f-30b2-3ccb-8059-e62b6d262b1b
+  name: tourist_flats
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - tourist_flats
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Tourist Flats Per 1000
+  effective-type: type/Decimal
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: none
+  id: d88110d3-ce53-39d6-89fa-06ab79d2cc96
+  name: tourist_flats_per_1000
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - tourist_flats_per_1000
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Airbnb Listings
+  effective-type: type/Integer
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: list
+  id: 8a3de7bc-3e8f-325d-be12-c03a3c1172b0
+  name: airbnb_listings
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - airbnb_listings
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Airbnb Listings Per 1000
+  effective-type: type/Decimal
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: none
+  id: 9ae74673-861a-3d29-ace6-8612e5d6703e
+  name: airbnb_listings_per_1000
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - airbnb_listings_per_1000
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Airbnb Median Price Eur
+  effective-type: type/Integer
+  group:
+    display-name: Barris
+    id: 44bbcc14-a067-3f4c-b910-8d456b993fdb
+    type: main
+  has-field-values: list
+  id: 8e50e259-2db8-3cf8-8411-aaa046cb267b
+  name: airbnb_median_price_eur
+  sources:
+  - binning: true
+    field-id:
+    - neondb
+    - pack_barris
+    - barris
+    - airbnb_median_price_eur
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
 type: metric

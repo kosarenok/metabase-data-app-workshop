@@ -1,0 +1,8 @@
+collection_id: librarylibrarydatadat
+is_published: true
+table_id:
+- neondb
+- pack_barris
+- barri_years
+serdes/meta:
+- model: TableUserSettings

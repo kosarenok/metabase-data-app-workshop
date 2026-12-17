@@ -23,4 +23,168 @@ visualization_settings: {}
 card_schema: 24
 serdes/meta:
 - model: Card
+dimension_mappings:
+- dimension-id: 0b2f1a77-3819-3d59-9f32-0425c059f38b
+  table-id:
+  - neondb
+  - room
+  - barri_votes
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - neondb
+    - room
+    - barri_votes
+    - id
+  type: table
+- dimension-id: fc74f560-3a2d-39ef-8063-5ce13ff6e889
+  table-id:
+  - neondb
+  - room
+  - barri_votes
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - neondb
+    - room
+    - barri_votes
+    - barri_id
+  type: table
+- dimension-id: 42dfb017-80c2-31c5-8027-fb17eca5e94d
+  table-id:
+  - neondb
+  - room
+  - barri_votes
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+  - - neondb
+    - room
+    - barri_votes
+    - reason
+  type: table
+- dimension-id: bb97e751-d84f-369e-b242-73d887b66ee2
+  table-id:
+  - neondb
+  - room
+  - barri_votes
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+  - - neondb
+    - room
+    - barri_votes
+    - created_by
+  type: table
+- dimension-id: 017c3cd8-f4c6-3840-a86a-550a6365f405
+  table-id:
+  - neondb
+  - room
+  - barri_votes
+  target:
+  - field
+  - base-type: type/DateTimeWithLocalTZ
+    effective-type: type/DateTimeWithLocalTZ
+  - - neondb
+    - room
+    - barri_votes
+    - created_at
+  type: table
+dimensions:
+- display-name: ID
+  effective-type: type/Integer
+  group:
+    display-name: Barri Votes
+    id: 163624dd-a239-3ab4-a212-80ce59dcac65
+    type: main
+  has-field-values: none
+  id: 0b2f1a77-3819-3d59-9f32-0425c059f38b
+  name: id
+  semantic-type: type/PK
+  sources:
+  - field-id:
+    - neondb
+    - room
+    - barri_votes
+    - id
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Barri ID
+  effective-type: type/Integer
+  group:
+    display-name: Barri Votes
+    id: 163624dd-a239-3ab4-a212-80ce59dcac65
+    type: main
+  has-field-values: none
+  id: fc74f560-3a2d-39ef-8063-5ce13ff6e889
+  name: barri_id
+  semantic-type: type/FK
+  sources:
+  - field-id:
+    - neondb
+    - room
+    - barri_votes
+    - barri_id
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Reason
+  effective-type: type/Text
+  group:
+    display-name: Barri Votes
+    id: 163624dd-a239-3ab4-a212-80ce59dcac65
+    type: main
+  has-field-values: list
+  id: 42dfb017-80c2-31c5-8027-fb17eca5e94d
+  name: reason
+  sources:
+  - field-id:
+    - neondb
+    - room
+    - barri_votes
+    - reason
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Created By
+  effective-type: type/Text
+  group:
+    display-name: Barri Votes
+    id: 163624dd-a239-3ab4-a212-80ce59dcac65
+    type: main
+  has-field-values: list
+  id: bb97e751-d84f-369e-b242-73d887b66ee2
+  name: created_by
+  sources:
+  - field-id:
+    - neondb
+    - room
+    - barri_votes
+    - created_by
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Created At
+  effective-type: type/DateTimeWithLocalTZ
+  group:
+    display-name: Barri Votes
+    id: 163624dd-a239-3ab4-a212-80ce59dcac65
+    type: main
+  has-field-values: none
+  id: 017c3cd8-f4c6-3840-a86a-550a6365f405
+  name: created_at
+  sources:
+  - field-id:
+    - neondb
+    - room
+    - barri_votes
+    - created_at
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
 type: metric
