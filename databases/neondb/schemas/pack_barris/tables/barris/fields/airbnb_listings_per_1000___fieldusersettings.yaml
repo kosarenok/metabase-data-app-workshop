@@ -1,0 +1,9 @@
+description: 'Per-barri rate: airbnb_listings / population × 1000. Do not average across barris; for groups use the metric ''Airbnb listings per 1,000 residents'' (population-weighted).'
+description_set: true
+field_id:
+- neondb
+- pack_barris
+- barris
+- airbnb_listings_per_1000
+serdes/meta:
+- model: FieldUserSettings

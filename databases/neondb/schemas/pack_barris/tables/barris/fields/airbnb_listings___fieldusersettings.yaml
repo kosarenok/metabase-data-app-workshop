@@ -1,0 +1,9 @@
+description: Airbnb listings in the barri (all room types), Inside Airbnb scrape of 17 Sep 2026.
+description_set: true
+field_id:
+- neondb
+- pack_barris
+- barris
+- airbnb_listings
+serdes/meta:
+- model: FieldUserSettings

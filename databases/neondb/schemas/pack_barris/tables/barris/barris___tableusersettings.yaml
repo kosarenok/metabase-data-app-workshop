@@ -1,4 +1,6 @@
 collection_id: librarylibrarydatadat
+description: 'Barcelona''s 73 barris, one row per barri, with the latest value of each measure: population and cadastral value 2026, income 2023 (latest available), tourist flats from the current HUT register, Airbnb from the Inside Airbnb scrape of 17 Sep 2026. Aggregate rates as sum/sum (see the Library metrics), never as an average of the per-barri rate columns.'
+description_set: true
 is_published: true
 table_id:
 - neondb
