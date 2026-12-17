@@ -1,0 +1,45 @@
+name: Tourist flats per 1,000 residents
+description: 'Registered tourist flats (HUT licences) per 1,000 residents, weighted by population. Formula: sum(tourist_flats) / sum(population) × 1000. Grain: barri; for any group (district, city, or a breakout) the ratio is recomputed as sum/sum within the group. It is NOT the average of the per-barri column tourist_flats_per_1000 (that average is 4.3 for the city, the weighted rate is 6.2). Data year: current HUT register, 2026 residents. Source: Library table pack_barris.barris (one row per barri, 73 rows).'
+entity_id: -aCkoOK7nXvyMqLLoZaIh
+creator_id: kosarevg7545@gmail.com
+display: scalar
+collection_id: librarylibrarymetrics
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: neondb
+  stages:
+  - aggregation:
+    - - '*'
+      - display-name: Tourist flats per 1,000 residents
+        name: tourist_flats_per_1000
+      - - /
+        - {}
+        - - sum
+          - {}
+          - - field
+            - {}
+            - - neondb
+              - pack_barris
+              - barris
+              - tourist_flats
+        - - sum
+          - {}
+          - - field
+            - {}
+            - - neondb
+              - pack_barris
+              - barris
+              - population
+      - 1000
+    source-table:
+    - neondb
+    - pack_barris
+    - barris
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: metric

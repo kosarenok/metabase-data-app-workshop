@@ -78,10 +78,8 @@ dataset_query:
 result_metadata:
 - description: This is a unique ID for the product. It is also called the “Invoice number” or “Confirmation number” in customer facing emails and screens.
   display_name: ID
-  fk_target_field_id: null
   name: ID
   semantic_type: type/PK
-  settings: null
   visibility_type: normal
 - description: The id of the user who made this order. Note that in some cases where an order was created on behalf of a customer who phoned the order in, this might be the employee who handled the request.
   display_name: User ID
@@ -92,7 +90,6 @@ result_metadata:
   - ID
   name: USER_ID
   semantic_type: type/FK
-  settings: null
   visibility_type: normal
 - description: The product ID. This is an internal identifier for the product, NOT the SKU.
   display_name: Product ID
@@ -103,11 +100,9 @@ result_metadata:
   - ID
   name: PRODUCT_ID
   semantic_type: type/FK
-  settings: null
   visibility_type: normal
 - description: The raw, pre-tax cost of the order. Note that this might be different in the future from the product price due to promotions, credits, etc.
   display_name: Subtotal
-  fk_target_field_id: null
   name: SUBTOTAL
   semantic_type: type/Currency
   settings:
@@ -115,14 +110,11 @@ result_metadata:
   visibility_type: normal
 - description: This is the amount of local and federal taxes that are collected on the purchase. Note that other governmental fees on some products are not included here, but instead are accounted for in the subtotal.
   display_name: Tax
-  fk_target_field_id: null
   name: TAX
   semantic_type: type/Currency
-  settings: null
   visibility_type: normal
 - description: The total billed amount.
   display_name: Total
-  fk_target_field_id: null
   name: TOTAL
   semantic_type: type/Currency
   settings:
@@ -130,14 +122,11 @@ result_metadata:
   visibility_type: normal
 - description: Discount amount.
   display_name: Discount
-  fk_target_field_id: null
   name: DISCOUNT
   semantic_type: type/Discount
-  settings: null
   visibility_type: normal
 - description: The date and time an order was submitted.
   display_name: Created At
-  fk_target_field_id: null
   name: CREATED_AT
   semantic_type: type/CreationTimestamp
   settings:
@@ -145,7 +134,6 @@ result_metadata:
   visibility_type: normal
 - description: Number of products bought.
   display_name: Quantity
-  fk_target_field_id: null
   name: QUANTITY
   semantic_type: type/Quantity
   settings:
@@ -157,7 +145,6 @@ result_metadata:
   semantic_type: type/Quantity
 - description: The contact email for the account.
   display_name: Customer Email
-  fk_target_field_id: null
   name: EMAIL
   semantic_type: type/Email
   settings:
@@ -165,10 +152,18 @@ result_metadata:
   visibility_type: normal
 - description: The state or province of the account’s billing address.
   display_name: State
-  fk_target_field_id: null
   name: STATE
   semantic_type: type/State
-  settings: null
+  visibility_type: normal
+- description: The name of the user who owns an account
+  display_name: User ID
+  name: NAME
+  semantic_type: type/Name
+  visibility_type: normal
+- description: The name of the product as it should be displayed to customers.
+  display_name: Product ID
+  name: TITLE
+  semantic_type: type/Title
   visibility_type: normal
 visualization_settings:
   table.cell_column: SUBTOTAL

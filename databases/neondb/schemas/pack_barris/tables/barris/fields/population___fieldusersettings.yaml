@@ -1,0 +1,9 @@
+description: Residents on the municipal register on 1 January 2026.
+description_set: true
+field_id:
+- neondb
+- pack_barris
+- barris
+- population
+serdes/meta:
+- model: FieldUserSettings

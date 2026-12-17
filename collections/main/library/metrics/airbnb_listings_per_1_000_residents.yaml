@@ -1,0 +1,45 @@
+name: Airbnb listings per 1,000 residents
+description: 'Airbnb listings per 1,000 residents, weighted by population. Formula: sum(airbnb_listings) / sum(population) × 1000. Grain: barri; for any group the ratio is recomputed as sum/sum within the group, never an average of the per-barri column airbnb_listings_per_1000. Data year: Inside Airbnb scrape of 17 Sep 2026, 2026 residents. Source: Library table pack_barris.barris (one row per barri, 73 rows). City value: 8.8.'
+entity_id: bCf73JOlVBavJR8Zu_Nhv
+creator_id: kosarevg7545@gmail.com
+display: scalar
+collection_id: librarylibrarymetrics
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: neondb
+  stages:
+  - aggregation:
+    - - '*'
+      - display-name: Airbnb listings per 1,000 residents
+        name: airbnb_listings_per_1000
+      - - /
+        - {}
+        - - sum
+          - {}
+          - - field
+            - {}
+            - - neondb
+              - pack_barris
+              - barris
+              - airbnb_listings
+        - - sum
+          - {}
+          - - field
+            - {}
+            - - neondb
+              - pack_barris
+              - barris
+              - population
+      - 1000
+    source-table:
+    - neondb
+    - pack_barris
+    - barris
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: metric

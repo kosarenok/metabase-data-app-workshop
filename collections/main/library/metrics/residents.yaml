@@ -1,0 +1,32 @@
+name: Residents
+description: 'Number of residents. Formula: sum(population). Grain: barri (one row per barri); sums to the city, a district, or any group of barris. Data year: 2026 municipal register (1 January). Source: Library table pack_barris.barris (one row per barri, 73 rows). City total: 1,729,963.'
+entity_id: gHs_Xwx9RS4A0xZWV2HL0
+creator_id: kosarevg7545@gmail.com
+display: scalar
+collection_id: librarylibrarymetrics
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: neondb
+  stages:
+  - aggregation:
+    - - sum
+      - display-name: Residents
+        name: residents
+      - - field
+        - {}
+        - - neondb
+          - pack_barris
+          - barris
+          - population
+    source-table:
+    - neondb
+    - pack_barris
+    - barris
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: metric

@@ -1,0 +1,9 @@
+description: Household disposable income per person, € per year. Data year 2023 (latest available).
+description_set: true
+field_id:
+- neondb
+- pack_barris
+- barris
+- income_per_person_eur
+serdes/meta:
+- model: FieldUserSettings

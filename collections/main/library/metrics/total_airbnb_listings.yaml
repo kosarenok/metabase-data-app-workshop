@@ -1,0 +1,32 @@
+name: Total Airbnb listings
+description: 'Number of Airbnb listings (all room types). Formula: sum(airbnb_listings). Grain: barri; sums to any group of barris. Data year: Inside Airbnb scrape of 17 Sep 2026. Source: Library table pack_barris.barris (one row per barri, 73 rows). City total: 15,236.'
+entity_id: hUEY6wl-O2ZQlPe3KFyAL
+creator_id: kosarevg7545@gmail.com
+display: scalar
+collection_id: librarylibrarymetrics
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: neondb
+  stages:
+  - aggregation:
+    - - sum
+      - display-name: Total Airbnb listings
+        name: airbnb_listings
+      - - field
+        - {}
+        - - neondb
+          - pack_barris
+          - barris
+          - airbnb_listings
+    source-table:
+    - neondb
+    - pack_barris
+    - barris
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: metric

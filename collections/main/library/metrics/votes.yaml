@@ -1,0 +1,26 @@
+name: Votes
+description: 'Number of "I''d live in …" votes cast in the Barri Scout data app. Formula: count(*) of room.barri_votes. Grain: one row per vote (barri_id, reason, created_by, created_at); break out by barri_id for a per-barri leaderboard. Data year: live (rows are inserted by the app). Source: Library table room.barri_votes.'
+entity_id: VEsoytAov8FkMKhIJwWoW
+creator_id: kosarevg7545@gmail.com
+display: scalar
+collection_id: librarylibrarymetrics
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: neondb
+  stages:
+  - aggregation:
+    - - count
+      - display-name: Votes
+        name: votes
+    source-table:
+    - neondb
+    - room
+    - barri_votes
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: metric

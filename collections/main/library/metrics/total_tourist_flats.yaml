@@ -1,0 +1,32 @@
+name: Total tourist flats
+description: 'Number of registered tourist flats (HUT licences). Formula: sum(tourist_flats). Grain: barri; sums to any group of barris. Data year: current HUT register (2026). Source: Library table pack_barris.barris (one row per barri, 73 rows). City total: 10,699.'
+entity_id: FffGSfPGszxYpg5wcYGjl
+creator_id: kosarevg7545@gmail.com
+display: scalar
+collection_id: librarylibrarymetrics
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: neondb
+  stages:
+  - aggregation:
+    - - sum
+      - display-name: Total tourist flats
+        name: tourist_flats
+      - - field
+        - {}
+        - - neondb
+          - pack_barris
+          - barris
+          - tourist_flats
+    source-table:
+    - neondb
+    - pack_barris
+    - barris
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: metric
