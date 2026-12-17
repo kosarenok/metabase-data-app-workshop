@@ -1,3 +1,5 @@
+allowed_hosts:
+- https://geoserveis.icgc.cat
 collection: MCUaO5_2j-UgyL5meXPLL
 entity_id: TLxHj6g9fACRSZYx5OTBS
 name: Barri Scout
