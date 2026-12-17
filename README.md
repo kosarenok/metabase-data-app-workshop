@@ -6,8 +6,12 @@ Built at the Claude + Metabase workshop (17 Dec 2026). The app is in `data_apps/
 **Where in Barcelona would you live?** People in the room compare the 73 barris (neighbourhoods) on income, home values and tourist pressure, then vote. The app shows which barri is most popular.
 
 ## What the app does
-- Interactive SVG map of the 73 barris, coloured by tourist flats per 1,000 residents.
-- Hover a barri to see its stats. Click a barri to pin it.
+- Interactive SVG map of the 73 barris, coloured by tourist flats per 1,000 residents, over ICGC satellite imagery. A toggle switches to "Colour only".
+  - The sandbox blocks external `<img>`, so the tiles are fetched (the host is in `allowed_hosts`) and drawn as data URLs. See `src/useTiles.ts`.
+  - Watch out: a Metabase export once dropped `allowed_hosts` from `data_app.yaml`, and an eval now checks it.
+- Hover a barri for a tooltip with its stats. Click a barri to pin its card.
+- The card shows a different photo for every barri: the lead image of its Catalan Wikipedia article, with author and licence.
+  - Canyelles and el Coll have no usable photo, so they show an ICGC aerial close-up instead.
 - A plain-language explanation: "what the data says" and "what it means for your vote".
   - These texts come from rules in `src/explain.ts`, which Claude wrote at build time.
   - The app makes no LLM call at runtime, because a bundle can't safely hold an API key.
@@ -50,6 +54,17 @@ How rates are aggregated:
   - Eixample: 17.7 tourist flats per 1,000;
   - el Raval: 4.9 tourist flats per 1,000, rank 23 of 73, €116 whole-flat median.
 
+## Library metrics
+Six Metabase metrics are in Library → Metrics (ids 136–141), each checked against SQL:
+- Residents
+- Tourist flats per 1,000 residents
+- Airbnb listings per 1,000 residents
+- Total tourist flats
+- Total Airbnb listings
+- Votes
+
+The app does **not** use them yet: its KPIs come from the same formulas computed in `src/explain.ts`.
+
 ## Evals
 `data_apps/barri-scout/src/evals.test.ts` checks the app's numbers and its generated explanations against independent SQL. The SQL computes from the **raw** tables (`tourist_flats`, `airbnb_listings`), not from the summary columns.
 - Metrics:
@@ -63,6 +78,9 @@ How rates are aggregated:
   - the advice matches the label;
   - the Airbnb price is mentioned only when it exists.
 - Map: exactly one shape per barri, and every shape's name matches the database.
+- Photos: every barri has one, none repeats, each has a credit and licence, and each host is in `allowed_hosts`.
+
+24 checks in total, all passing.
 
 Run:
 ```bash
@@ -76,6 +94,13 @@ The first eval run found a real bug. Ranks were computed on the 1-decimal rate c
 - Data: the workshop's `pack_barris` and `room` schemas.
 
 ## What I'd improve next
+- Read the KPIs from the Library metrics instead of `totals()`, so there is one definition. Add an eval that the metrics still match SQL.
+- Merge the unfinished branches:
+  - `barri-trends-page`: a trends page from `barri_years`, with SQL checks and evals;
+  - `barri-design`: a visual redesign.
+
+  Both sessions stopped before they finished. Check that their branches were pushed.
+- Access for the room: viewers need a Metabase account. Their group must be added in Data Studio → Data apps → Permissions, with data access to `pack_barris` and `room`.
 - A second page with trends per barri from `barri_years`: income, home values and population over time.
 - Layers you can switch: colour the map by income, home value or Airbnb price instead of tourism.
 - One vote per person, and a "why" field (`reason`) in the vote form.
