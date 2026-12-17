@@ -1,0 +1,17 @@
+collection_id: MCUaO5_2j-UgyL5meXPLL
+creator_id: kosarevg7545@gmail.com
+entity_id: cULnM6ixTO1uBBoD6o57F
+implicit:
+- kind: row/create
+  table_id:
+  - neondb
+  - room
+  - barri_votes
+name: castVote
+parameter_mappings: []
+parameters: []
+query: []
+type: implicit
+visualization_settings: {}
+serdes/meta:
+- model: Action

@@ -1,0 +1,32 @@
+name: votesByBarri
+entity_id: n6GK0B6bqAXR-luoGXY4T
+creator_id: kosarevg7545@gmail.com
+display: table
+collection_id: MCUaO5_2j-UgyL5meXPLL
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: neondb
+  stages:
+  - aggregation:
+    - - count
+      - name: votes
+    breakout:
+    - - field
+      - base-type: type/Integer
+        effective-type: type/Integer
+      - - neondb
+        - room
+        - barri_votes
+        - barri_id
+    source-table:
+    - neondb
+    - room
+    - barri_votes
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

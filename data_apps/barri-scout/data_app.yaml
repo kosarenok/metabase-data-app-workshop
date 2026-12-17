@@ -1,0 +1,9 @@
+allowed_hosts: []
+collection: MCUaO5_2j-UgyL5meXPLL
+entity_id: TLxHj6g9fACRSZYx5OTBS
+name: Barri Scout
+path: dist/index.js
+slug: barri-scout
+version: 1
+serdes/meta:
+- model: DataApp

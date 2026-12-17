@@ -1,0 +1,99 @@
+name: barriStats
+entity_id: mcrZGmPNPFI8taua1uDiU
+creator_id: kosarevg7545@gmail.com
+display: table
+collection_id: MCUaO5_2j-UgyL5meXPLL
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: neondb
+  stages:
+  - fields:
+    - - field
+      - base-type: type/Integer
+        effective-type: type/Integer
+      - - neondb
+        - pack_barris
+        - barris
+        - id
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+      - - neondb
+        - pack_barris
+        - barris
+        - name
+    - - field
+      - base-type: type/Integer
+        effective-type: type/Integer
+      - - neondb
+        - pack_barris
+        - barris
+        - district_id
+    - - field
+      - base-type: type/Integer
+        effective-type: type/Integer
+      - - neondb
+        - pack_barris
+        - barris
+        - population
+    - - field
+      - base-type: type/Integer
+        effective-type: type/Integer
+      - - neondb
+        - pack_barris
+        - barris
+        - income_per_person_eur
+    - - field
+      - base-type: type/Integer
+        effective-type: type/Integer
+      - - neondb
+        - pack_barris
+        - barris
+        - cadastral_value_eur_m2
+    - - field
+      - base-type: type/Integer
+        effective-type: type/Integer
+      - - neondb
+        - pack_barris
+        - barris
+        - tourist_flats
+    - - field
+      - base-type: type/Decimal
+        effective-type: type/Decimal
+      - - neondb
+        - pack_barris
+        - barris
+        - tourist_flats_per_1000
+    - - field
+      - base-type: type/Integer
+        effective-type: type/Integer
+      - - neondb
+        - pack_barris
+        - barris
+        - airbnb_listings
+    - - field
+      - base-type: type/Decimal
+        effective-type: type/Decimal
+      - - neondb
+        - pack_barris
+        - barris
+        - airbnb_listings_per_1000
+    - - field
+      - base-type: type/Integer
+        effective-type: type/Integer
+      - - neondb
+        - pack_barris
+        - barris
+        - airbnb_median_price_eur
+    source-table:
+    - neondb
+    - pack_barris
+    - barris
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

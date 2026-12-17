@@ -1,0 +1,6 @@
+name: 'Data App: barri-scout'
+entity_id: MCUaO5_2j-UgyL5meXPLL
+slug: data_app__barri_scout
+namespace: data-apps
+serdes/meta:
+- model: Collection
