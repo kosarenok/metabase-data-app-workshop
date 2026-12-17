@@ -153,7 +153,7 @@ export default function App() {
               cityRate={city.touristFlatsPer1000}
               x={cursor.x}
               y={cursor.y}
-              flip={cursor.x > cursor.w / 2}
+              flip={cursor.x + 250 > cursor.w && cursor.x > 250}
             />
           ) : null}
           <Legend />
