@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { BARRI_SHAPES, MAP_HEIGHT, MAP_WIDTH, TILE_ZOOM, TILES } from "./barriShapes";
 import { type Barri, explain, flatsRate, toBarri, totals } from "./explain";
 import { castVote } from "./metabase.actions";
+import { BARRI_PHOTOS } from "./barriPhotos";
 import { useTiles } from "./useTiles";
 import { barriStats, districtList, votesByBarri } from "./metabase.queries";
 
@@ -69,6 +70,9 @@ export default function App() {
   const activeId = hovered ?? pinned;
   const active = activeId != null ? byId.get(activeId) : undefined;
   const story = active ? explain(active, barris, city) : null;
+  const photo = active ? BARRI_PHOTOS[active.id] : undefined;
+  const photoImages = useTiles(photo ? [photo.url] : [], photo != null);
+  const photoSrc = photo ? photoImages[photo.url] : undefined;
 
   const ranking = [...voteCounts.entries()]
     .filter(([id]) => district === "all" || byId.get(id)?.districtId === district)
@@ -208,6 +212,25 @@ export default function App() {
           <div style={card}>
             {active && story ? (
               <>
+                {photo ? (
+                  <figure style={{ margin: "-16px -16px 12px" }}>
+                    <div
+                      style={{
+                        aspectRatio: "16 / 9",
+                        borderRadius: "12px 12px 0 0",
+                        background: "#e5e7eb",
+                        backgroundImage: photoSrc ? `url("${photoSrc}")` : undefined,
+                        backgroundSize: "cover",
+                        backgroundPosition: "center",
+                      }}
+                      role="img"
+                      aria-label={`Photo of ${active.name}`}
+                    />
+                    <figcaption style={{ fontSize: 11, color: "#6b7280", padding: "4px 16px 0" }}>
+                      {photo.credit} · {photo.license}
+                    </figcaption>
+                  </figure>
+                ) : null}
                 <h2 style={{ margin: 0 }}>{active.name}</h2>
                 <p style={{ margin: "2px 0 12px", color: "#6b7280" }}>{districtNames.get(active.districtId)}</p>
                 <dl style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "4px 12px", margin: 0 }}>

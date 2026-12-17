@@ -7,6 +7,7 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { BARRI_PHOTOS } from "./barriPhotos";
 import { BARRI_SHAPES } from "./barriShapes";
 import { explain, flatsRate, toBarri, totals } from "./explain";
 
@@ -91,5 +92,26 @@ describe("map", () => {
     expect(BARRI_SHAPES.map((s) => s.id).sort((a, b) => a - b)).toEqual(barris.map((b) => b.id).sort((a, b) => a - b));
     for (const s of BARRI_SHAPES) expect(s.name).toBe(barris.find((b) => b.id === s.id)!.name);
     for (const s of BARRI_SHAPES) expect(s.d.length, s.name).toBeGreaterThan(20);
+  });
+});
+
+describe("photos", () => {
+  const manifest = readFileSync(resolve(__dirname, "../data_app.yaml"), "utf8");
+  const photos = barris.map((b) => ({ b, p: BARRI_PHOTOS[b.id] }));
+
+  it("every barri has a photo, and no photo repeats", () => {
+    for (const { b, p } of photos) expect(p, b.name).toBeDefined();
+    expect(new Set(photos.map(({ p }) => p.url)).size).toBe(barris.length);
+  });
+
+  it("every photo is credited and licensed", () => {
+    for (const { b, p } of photos) {
+      expect(p.credit.length, b.name).toBeGreaterThan(3);
+      expect(p.license, b.name).toMatch(/CC|Public domain/);
+    }
+  });
+
+  it("every photo host is in allowed_hosts", () => {
+    for (const { b, p } of photos) expect(manifest, b.name).toContain(new URL(p.url).origin);
   });
 });
