@@ -2,7 +2,7 @@ import { useAction, useMetabaseQuery } from "@metabase/embedding-sdk-react/data-
 import { useMemo, useState } from "react";
 
 import { BARRI_SHAPES, MAP_HEIGHT, MAP_WIDTH } from "./barriShapes";
-import { type Barri, explain, toBarri, totals } from "./explain";
+import { type Barri, explain, flatsRate, toBarri, totals } from "./explain";
 import { castVote } from "./metabase.actions";
 import { barriStats, districtList, votesByBarri } from "./metabase.queries";
 
@@ -34,6 +34,7 @@ export default function App() {
   const [hovered, setHovered] = useState<number | null>(null);
   const [pinned, setPinned] = useState<number | null>(null);
   const [voted, setVoted] = useState<string | null>(null);
+  const [cursor, setCursor] = useState<{ x: number; y: number; w: number } | null>(null);
 
   const barris: Barri[] = useMemo(
     () =>
@@ -110,13 +111,20 @@ export default function App() {
       </section>
 
       <div style={{ display: "flex", gap: 20, alignItems: "flex-start", flexWrap: "wrap" }}>
-        <div style={{ flex: "1 1 460px", maxWidth: 640 }}>
+        <div style={{ flex: "1 1 360px", minWidth: 0, maxWidth: 680, position: "relative" }}>
           <svg
             viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
             role="img"
             aria-label="Map of Barcelona's barris coloured by tourist flats per 1,000 residents"
             style={{ width: "100%", height: "auto", display: "block" }}
-            onMouseLeave={() => setHovered(null)}
+            onMouseLeave={() => {
+              setHovered(null);
+              setCursor(null);
+            }}
+            onMouseMove={(e) => {
+              const box = e.currentTarget.getBoundingClientRect();
+              setCursor({ x: e.clientX - box.left, y: e.clientY - box.top, w: box.width });
+            }}
           >
             {BARRI_SHAPES.map((s) => {
               const b = byId.get(s.id);
@@ -133,19 +141,28 @@ export default function App() {
                   style={{ cursor: "pointer" }}
                   onMouseEnter={() => setHovered(s.id)}
                   onClick={() => setPinned(s.id)}
-                >
-                  <title>{s.name}</title>
-                </path>
+                />
               );
             })}
           </svg>
+          {hovered != null && cursor && byId.get(hovered) ? (
+            <MapTooltip
+              b={byId.get(hovered)!}
+              district={districtNames.get(byId.get(hovered)!.districtId)}
+              votes={voteCounts.get(hovered) ?? 0}
+              cityRate={city.touristFlatsPer1000}
+              x={cursor.x}
+              y={cursor.y}
+              flip={cursor.x > cursor.w / 2}
+            />
+          ) : null}
           <Legend />
           <p style={{ fontSize: 12, color: "#6b7280" }}>
             Boundaries: Open Data BCN (CC BY 4.0). Tourist flats: city register (HUT). Airbnb: Inside Airbnb, 17 Sep 2026.
           </p>
         </div>
 
-        <aside style={{ flex: "1 1 320px", display: "flex", flexDirection: "column", gap: 16 }}>
+        <aside style={{ flex: "1 1 300px", minWidth: 280, display: "flex", flexDirection: "column", gap: 16, position: "sticky", top: 16 }}>
           <div style={card}>
             {active && story ? (
               <>
@@ -232,6 +249,40 @@ function Stat({ k, v }: { k: string; v: string }) {
       <dt style={{ color: "#6b7280" }}>{k}</dt>
       <dd style={{ margin: 0, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{v}</dd>
     </>
+  );
+}
+
+function MapTooltip(props: {
+  b: Barri; district?: string; votes: number; cityRate: number; x: number; y: number; flip: boolean;
+}) {
+  const { b, district, votes, cityRate, x, y, flip } = props;
+  const rate = flatsRate(b);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: flip ? undefined : x + 14,
+        right: flip ? `calc(100% - ${x - 14}px)` : undefined,
+        top: y + 14,
+        pointerEvents: "none",
+        background: "white",
+        border: "1px solid #e5e7eb",
+        borderRadius: 10,
+        boxShadow: "0 6px 20px rgba(15, 23, 42, 0.15)",
+        padding: "10px 12px",
+        fontSize: 13,
+        minWidth: 220,
+        zIndex: 2,
+      }}
+    >
+      <div style={{ fontWeight: 700, fontSize: 14 }}>{b.name}</div>
+      <div style={{ color: "#6b7280", marginBottom: 6 }}>{district}</div>
+      <div>Tourist flats / 1,000: <b>{rate.toFixed(1)}</b> ({(rate / cityRate).toFixed(1)}× city)</div>
+      <div>Income / person (2023): <b>€{fmt(b.income)}</b></div>
+      <div>Home value (2026): <b>€{fmt(b.cadastral)}/m²</b></div>
+      <div>Residents: <b>{fmt(b.population)}</b> · Votes: <b>{votes}</b></div>
+      <div style={{ color: "#4D96FF", marginTop: 6 }}>Click to pin, read the story and vote</div>
+    </div>
   );
 }
 
