@@ -1,0 +1,8 @@
+collection_id: librarylibrarydatadat
+is_published: true
+table_id:
+- neondb
+- room
+- barri_votes
+serdes/meta:
+- model: TableUserSettings
