@@ -156,3 +156,6 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 .env.local
+
+# Data app bundles must be committed
+!data_apps/*/dist/
