@@ -2,7 +2,7 @@ import { useAction, useMetabaseQuery } from "@metabase/embedding-sdk-react/data-
 import { useMemo, useState } from "react";
 
 import { BARRI_SHAPES, MAP_HEIGHT, MAP_WIDTH } from "./barriShapes";
-import { type Barri, explain, totals } from "./explain";
+import { type Barri, explain, toBarri, totals } from "./explain";
 import { castVote } from "./metabase.actions";
 import { barriStats, districtList, votesByBarri } from "./metabase.queries";
 
@@ -22,7 +22,6 @@ export function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-const num = (v: unknown): number | null => (v == null || v === "" ? null : Number(v));
 const fmt = (v: number | null, d = 0) => (v == null ? "–" : v.toLocaleString("en", { maximumFractionDigits: d }));
 
 export default function App() {
@@ -38,19 +37,7 @@ export default function App() {
 
   const barris: Barri[] = useMemo(
     () =>
-      (stats.data?.rows ?? []).map((r) => ({
-        id: Number(r.id),
-        name: String(r.name),
-        districtId: Number(r.district_id),
-        population: num(r.population) ?? 0,
-        income: num(r.income_per_person_eur),
-        cadastral: num(r.cadastral_value_eur_m2),
-        touristFlats: num(r.tourist_flats) ?? 0,
-        touristFlatsPer1000: num(r.tourist_flats_per_1000) ?? 0,
-        airbnbListings: num(r.airbnb_listings) ?? 0,
-        airbnbPer1000: num(r.airbnb_listings_per_1000) ?? 0,
-        airbnbMedianPrice: num(r.airbnb_median_price_eur),
-      })),
+      (stats.data?.rows ?? []).map((r) => toBarri(r)),
     [stats.data],
   );
   const byId = useMemo(() => new Map(barris.map((b) => [b.id, b])), [barris]);

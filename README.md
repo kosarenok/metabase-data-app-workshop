@@ -50,6 +50,27 @@ How rates are aggregated:
   - Eixample: 17.7 tourist flats per 1,000;
   - el Raval: 4.9 tourist flats per 1,000, rank 23 of 73, €116 whole-flat median.
 
+## Evals
+`data_apps/barri-scout/src/evals.test.ts` checks the app's numbers and its generated explanations against independent SQL. The SQL computes from the **raw** tables (`tourist_flats`, `airbnb_listings`), not from the summary columns.
+- Metrics:
+  - city KPIs;
+  - all 10 districts;
+  - every barri's rate.
+- Explanations, for all 73 barris:
+  - no NaN, null or undefined in the text;
+  - the quoted rate and rank match SQL;
+  - the tourism label matches the ratio to the city rate;
+  - the advice matches the label;
+  - the Airbnb price is mentioned only when it exists.
+- Map: exactly one shape per barri, and every shape's name matches the database.
+
+Run:
+```bash
+evals/refresh_fixtures.sh   # pull fresh data + expected values through `mb`
+cd data_apps/barri-scout && npx vitest run
+```
+The first eval run found a real bug. Ranks were computed on the 1-decimal rate column, so tied barris got the wrong rank (e.g. Sant Genís dels Agudells was off by 5). The app now ranks on the exact rate `tourist_flats / population × 1000`.
+
 ## Sources
 - Barri boundaries: Open Data BCN, "Unitats Administratives" (CC BY 4.0). Converted into `src/barriShapes.ts` (projected and simplified).
 - Data: the workshop's `pack_barris` and `room` schemas.

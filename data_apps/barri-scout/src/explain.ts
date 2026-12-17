@@ -16,6 +16,25 @@ export type Barri = {
   airbnbMedianPrice: number | null; // entire homes only
 };
 
+const num = (v: unknown): number | null => (v == null || v === "" ? null : Number(v));
+
+// Maps one row of the barriStats question (Postgres column names) to a Barri.
+export function toBarri(r: Record<string, unknown>): Barri {
+  return {
+    id: Number(r.id),
+    name: String(r.name),
+    districtId: Number(r.district_id),
+    population: num(r.population) ?? 0,
+    income: num(r.income_per_person_eur),
+    cadastral: num(r.cadastral_value_eur_m2),
+    touristFlats: num(r.tourist_flats) ?? 0,
+    touristFlatsPer1000: num(r.tourist_flats_per_1000) ?? 0,
+    airbnbListings: num(r.airbnb_listings) ?? 0,
+    airbnbPer1000: num(r.airbnb_listings_per_1000) ?? 0,
+    airbnbMedianPrice: num(r.airbnb_median_price_eur),
+  };
+}
+
 export type Totals = {
   barris: number;
   population: number;
@@ -58,18 +77,22 @@ function rank(rows: Barri[], b: Barri, key: (r: Barri) => number | null): number
 
 const pct = (a: number, b: number) => Math.round(((a - b) / b) * 100);
 
+// Exact rate from counts; the stored per-1,000 column is rounded to 1 decimal, which creates false ties.
+export const flatsRate = (b: Barri) => (b.population ? (b.touristFlats / b.population) * 1000 : 0);
+
 export type Explanation = { data: string[]; forVoters: string };
 
 export function explain(b: Barri, all: Barri[], city: Totals): Explanation {
   const data: string[] = [];
   const n = all.length;
 
-  const tRatio = city.touristFlatsPer1000 ? b.touristFlatsPer1000 / city.touristFlatsPer1000 : 1;
-  const tRank = rank(all, b, (r) => r.touristFlatsPer1000);
+  const rate = flatsRate(b);
+  const tRatio = city.touristFlatsPer1000 ? rate / city.touristFlatsPer1000 : 1;
+  const tRank = rank(all, b, flatsRate);
   const tourism =
     tRatio >= 2 ? "very high" : tRatio >= 1.2 ? "high" : tRatio <= 0.5 ? "low" : "average";
   data.push(
-    `Tourist pressure is ${tourism}: ${b.touristFlatsPer1000.toFixed(1)} registered tourist flats per 1,000 residents, ` +
+    `Tourist pressure is ${tourism}: ${rate.toFixed(1)} registered tourist flats per 1,000 residents, ` +
       `${tRatio.toFixed(1)}× the city rate (#${tRank} of ${n}).`,
   );
 
