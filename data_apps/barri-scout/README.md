@@ -1,8 +1,8 @@
-# Data app
+# Barri Scout: the app
 
-A Metabase data app: a single-bundle React app, built with the Embedding SDK,
-that Metabase serves at `/apps/<slug>`. Build and change it with a coding agent
-and the `mb` data-app skills.
+The source of the Barri Scout data app. For what it does, its metrics and its data checks, see the [main README](../../README.md).
+
+It is a single-bundle React app built with Metabase's Embedding SDK. Metabase serves it at `/apps/barri-scout`.
 
 ## Install
 
@@ -34,13 +34,13 @@ npm run build       # builds dist/index.js, the app's bundle
 From the repository root:
 
 ```bash
-mb data-app generate-schema <slug> --profile <name>   # src/metabase.schema.ts: the Library's tables and metrics
-mb data-app generate-queries <slug> --profile <name>  # the questions of src/metabase.queries.ts, as collection files
-mb data-app generate-actions <slug> --profile <name>  # the actions of src/metabase.actions.ts, as collection files
+mb data-app generate-schema barri-scout --profile <name>   # src/metabase.schema.ts: the Library's tables and metrics
+mb data-app generate-queries barri-scout --profile <name>  # the questions of src/metabase.queries.ts, as collection files
+mb data-app generate-actions barri-scout --profile <name>  # the actions of src/metabase.actions.ts, as collection files
 mb nano-id --count <n>               # entity IDs for new questions and actions
 ```
 
-The app ships through git: commit `data_apps/<slug>/`, `dist/index.js`
+The app ships through git: commit `data_apps/barri-scout/`, `dist/index.js`
 included, with the files `generate-queries` and `generate-actions` write under
 `collections/data_apps/`, and push; the next git-sync import loads them.
 

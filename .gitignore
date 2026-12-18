@@ -69,6 +69,7 @@ web_modules/
 .env
 .env.*
 !.env.example
+!.env.local.example
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -159,3 +160,7 @@ vite.config.ts.timestamp-*
 
 # Data app bundles must be committed
 !data_apps/*/dist/
+
+# Claude Code worktrees and local leftovers
+.claude/
+presentation/

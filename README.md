@@ -1,22 +1,34 @@
-# Barri Scout: a Metabase Data App
+# Barri Scout
 
-Built at the Claude + Metabase workshop (17 Dec 2026). The app is in `data_apps/barri-scout/`. Metabase serves it at `/apps/barri-scout`.
+**Where in Barcelona would you live?** An interactive map of the city's 73 barris (neighbourhoods). Compare them on income, home values and tourist pressure, then vote for your favourite.
 
-## The question
-**Where in Barcelona would you live?** People in the room compare the 73 barris (neighbourhoods) on income, home values and tourist pressure, then vote. The app shows which barri is most popular.
+![Barri Scout: city KPIs above a satellite map of Barcelona's barris](docs/images/overview.jpg)
+
+It is a [Metabase](https://www.metabase.com) Data App: a React app that runs inside Metabase and reads its data from there.
+
+## Made at the Claude + Metabase workshop
+This project was built at [Barcelona | Claude Workshop with Metabase](https://luma.com/claude-mlsk) on 17 December 2026. Claude Community Barcelona ran the evening together with Metabase, to show how Claude helps people explore data.
+
+The app was built with Claude Code and the Metabase CLI (`mb`). The first version shipped during the workshop. The satellite map, photos, redesign and Library metrics came later the same evening.
 
 ## What the app does
-- Interactive SVG map of the 73 barris, coloured by tourist flats per 1,000 residents, over ICGC satellite imagery. A toggle switches to "Colour only".
-  - The sandbox blocks external `<img>`, so the tiles are fetched (the host is in `allowed_hosts`) and drawn as data URLs. See `src/useTiles.ts`.
-  - Watch out: a Metabase export once dropped `allowed_hosts` from `data_app.yaml`, and an eval now checks it.
-- Hover a barri for a tooltip with its stats. Click a barri to pin its card.
-- The card shows a different photo for every barri: the lead image of its Catalan Wikipedia article, with author and licence.
-  - Canyelles and el Coll have no usable photo, so they show an ICGC aerial close-up instead.
-- A plain-language explanation: "what the data says" and "what it means for your vote".
-  - These texts come from rules in `src/explain.ts`, which Claude wrote at build time.
-  - The app makes no LLM call at runtime, because a bundle can't safely hold an API key.
-- District filter. It dims the rest of the map and recomputes the KPIs.
-- An "I'd live in …" button that inserts a row into `room.barri_votes`, plus a top-5 leaderboard.
+![The el Raval card: photo, six stats and a plain-language summary beside the map](docs/images/barri-card.jpg)
+
+- **Map.** The barris are coloured by tourist flats per 1,000 residents, over satellite imagery. A toggle switches to "Colour only".
+- **Tooltip and card.** Hover a barri for its key stats, or click to pin its card. Every barri has its own image.
+- **Explanation.** Each card says "What the data says" and "What it means for your vote". The texts come from rules in `src/explain.ts`. The app makes no LLM call at runtime, because a bundle can't safely hold an API key.
+- **District filter.** It dims the rest of the map and updates the KPIs.
+- **Voting.** The "I'd live in …" button adds a row to `room.barri_votes`. A top-5 list shows the most popular barris.
+
+The app runs at `/apps/barri-scout` on the workshop's Metabase instance. You need an account there to open it.
+
+## What's in the repo
+| Path | Contents |
+|---|---|
+| `data_apps/barri-scout/` | The app: React, TypeScript and Vite. See its [README](data_apps/barri-scout/README.md) for setup and commands. |
+| `evals/` | Expected values from independent SQL, and the script that refreshes them |
+| `collections/`, `databases/` | Metabase content, written by Remote sync. Don't edit it by hand. `collections/main/examples/` is Metabase's own sample content. |
+| `docs/images/` | Screenshots for this README |
 
 ## Metrics
 Grain: barri (73 rows). Source: `pack_barris.barris`, published to the Library.
@@ -82,7 +94,7 @@ The KPI strip reads them directly: the `cityKpis` and `districtKpis` questions a
 - Map: exactly one shape per barri, and every shape's name matches the database.
 - Photos: every barri has one, none repeats, each has a credit and licence, and each host is in `allowed_hosts`.
 
-31 checks in total, all passing.
+26 evals, plus 5 unit and component tests. All pass.
 
 Run:
 ```bash
@@ -91,19 +103,19 @@ cd data_apps/barri-scout && npx vitest run
 ```
 The first eval run found a real bug. Ranks were computed on the 1-decimal rate column, so tied barris got the wrong rank (e.g. Sant Genís dels Agudells was off by 5). The app now ranks on the exact rate `tourist_flats / population × 1000`.
 
-## Sources
-- Barri boundaries: Open Data BCN, "Unitats Administratives" (CC BY 4.0). Converted into `src/barriShapes.ts` (projected and simplified).
-- Data: the workshop's `pack_barris` and `room` schemas.
+## Good to know
+- The Data App sandbox blocks external `<img>` tags. Map tiles and photos are fetched from the `allowed_hosts` in `data_app.yaml` and drawn as data URLs. See `src/useTiles.ts`.
+- A Metabase export once dropped `allowed_hosts` from `data_app.yaml`. An eval now checks it.
+
+## Sources and credits
+- **Data:** the workshop's `pack_barris` and `room` schemas, including the city's tourist flat register (HUT) and Inside Airbnb (17 Sep 2026).
+- **Boundaries:** Open Data BCN, "Unitats Administratives" (CC BY 4.0), projected and simplified into `src/barriShapes.ts`.
+- **Satellite imagery:** ICGC orthophoto (CC BY 4.0).
+- **Photos:** Wikimedia Commons. The author and licence are shown under each photo and listed in `src/barriPhotos.ts`. Canyelles and el Coll use an ICGC aerial close-up.
+- **Photo in the screenshot above:** el Raval by Enfo, Wikimedia Commons, CC BY-SA 3.0.
 
 ## What I'd improve next
-- Merge the unfinished branches:
-  - `barri-trends-page`: a trends page from `barri_years`, with SQL checks and evals;
-  - `barri-design`: a visual redesign.
-
-  Both sessions stopped before they finished. Check that their branches were pushed.
-- Access for the room: viewers need a Metabase account. Their group must be added in Data Studio → Data apps → Permissions, with data access to `pack_barris` and `room`.
-- A second page with trends per barri from `barri_years`: income, home values and population over time.
-- Layers you can switch: colour the map by income, home value or Airbnb price instead of tourism.
-- One vote per person, and a "why" field (`reason`) in the vote form.
-- Publish Library metrics, so the app's KPIs reuse governed definitions.
-- Tests: a component test for the map, and an e2e test through the dev preview.
+- Finish the trends page: income, home values and population per barri over time, from `barri_years`. It was started but isn't in this repo yet.
+- Let people colour the map by income, home value or Airbnb price.
+- Allow one vote per person, and add a "why" field (`reason`) to the vote form.
+- Run the end-to-end tests in `e2e/`. They are written but have never been run.
